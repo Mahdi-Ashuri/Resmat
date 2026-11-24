@@ -1,0 +1,107 @@
+{{> include/header }}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{{materiel.nom}}</h1>
+    <div class="d-flex gap-2">
+        <a href="/materiels" class="btn btn-outline-secondary btn-sm">&laquo; Retour à la liste</a>
+        <a href="/calendrier?type={{type.idTypeMateriel}}" class="btn btn-outline-secondary btn-sm">Voir le calendrier</a>
+        {{#peutGerer}}
+        <a href="/materiels/{{materiel.idMateriel}}/modifier" class="btn btn-secondary btn-sm">Modifier</a>
+        {{/peutGerer}}
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    {{#materiel.photo}}
+    <div class="col-md-4">
+        <img src="/photos/{{.}}" alt="Photo du matériel" class="img-fluid rounded border">
+    </div>
+    {{/materiel.photo}}
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Statut</dt>
+                    <dd class="col-sm-8">
+                        {{#statutDisponible}}<span class="badge bg-success">Disponible</span>{{/statutDisponible}}
+                        {{#statutEnCours}}<span class="badge bg-warning text-dark">Emprunté actuellement</span>{{/statutEnCours}}
+                        {{#statutHorsService}}<span class="badge bg-danger">Indisponible</span>{{/statutHorsService}}
+                    </dd>
+                    <dt class="col-sm-4">Type</dt>
+                    <dd class="col-sm-8">{{type.nom}}</dd>
+                    <dt class="col-sm-4">Catégorie</dt>
+                    <dd class="col-sm-8">{{categorie.nom}}</dd>
+                    <dt class="col-sm-4">Durée maximale d'emprunt</dt>
+                    <dd class="col-sm-8">{{type.dureeMaxEmprunt}} jour(s)</dd>
+                    <dt class="col-sm-4">Description</dt>
+                    <dd class="col-sm-8 mb-0">{{materiel.description}}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5">Emprunts de cet exemplaire</h2>
+<div class="table-responsive mb-4">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                {{#peutGerer}}<th>Emprunteur</th>{{/peutGerer}}
+                <th>Remise</th>
+                <th>Retour prévu</th>
+                <th>Retour effectif</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#emprunts}}
+            <tr>
+                {{#peutGerer}}<td>{{reservation.emprunteur.prenom}} {{reservation.emprunteur.nom}}</td>{{/peutGerer}}
+                <td><span class="dt">{{dateRemise}}</span></td>
+                <td><span class="dt">{{dateRetourPrevue}}</span></td>
+                <td>
+                    {{#dateRetourEffective}}<span class="dt">{{.}}</span>{{/dateRetourEffective}}
+                    {{^dateRetourEffective}}—{{/dateRetourEffective}}
+                </td>
+                <td>
+                    {{#dateRetourEffective}}<span class="badge bg-success">Rendu</span>{{/dateRetourEffective}}
+                    {{^dateRetourEffective}}<span class="badge bg-warning text-dark">En cours</span>{{/dateRetourEffective}}
+                </td>
+            </tr>
+            {{/emprunts}}
+        </tbody>
+    </table>
+</div>
+{{^emprunts}}
+<p class="text-muted">Aucun emprunt pour ce matériel.</p>
+{{/emprunts}}
+
+<h2 class="h5">Réservations acceptées à venir ({{type.nom}})</h2>
+<p class="small text-muted">
+    Une réservation porte sur un type de matériel : l'exemplaire précis est choisi au moment de la remise.
+</p>
+<div class="table-responsive mb-4">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                {{#peutGerer}}<th>Emprunteur</th>{{/peutGerer}}
+                <th>Du</th>
+                <th>Au</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#reservations}}
+            <tr>
+                {{#peutGerer}}<td>{{emprunteur.prenom}} {{emprunteur.nom}}</td>{{/peutGerer}}
+                <td><span class="dt">{{dateDebut}}</span></td>
+                <td><span class="dt">{{dateFin}}</span></td>
+            </tr>
+            {{/reservations}}
+        </tbody>
+    </table>
+</div>
+{{^reservations}}
+<p class="text-muted">Aucune réservation à venir pour ce type.</p>
+{{/reservations}}
+
+{{> include/footer }}

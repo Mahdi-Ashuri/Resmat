@@ -145,7 +145,10 @@ public class AuthInterceptor implements HandlerInterceptor {
                     || chemin.equals("/materiels")
                     || chemin.equals("/calendrier");
 
-            return listeSeule
+            // Fiche détail d'un matériel : /materiels/12
+            boolean detailMateriel = chemin.matches("/materiels/\\d+");
+
+            return (listeSeule || detailMateriel)
                     && "GET".equalsIgnoreCase(methode);
         }
 

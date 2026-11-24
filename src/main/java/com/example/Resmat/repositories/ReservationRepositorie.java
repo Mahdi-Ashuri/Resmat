@@ -52,4 +52,6 @@ public interface ReservationRepositorie extends JpaRepository<Reservation, Integ
     	List<Reservation> findAccepteesSurPeriode(@Param("idType") Integer idType,
     	                                          @Param("debut") LocalDateTime debut,
     	                                          @Param("fin") LocalDateTime fin);
+    List<Reservation> findByTypeMaterielIdTypeMaterielAndAvisTrueAndDateFinAfterOrderByDateDebutAsc(
+            Integer idTypeMateriel, LocalDateTime maintenant);
 }

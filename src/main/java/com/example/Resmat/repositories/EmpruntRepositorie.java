@@ -20,4 +20,5 @@ public interface EmpruntRepositorie extends JpaRepository<Emprunt, Integer> {
     boolean existsByMaterielIdMaterielAndDateRetourEffectiveIsNull(Integer idMateriel);
 
     List<Emprunt> findByDegradationTrue();
+    List<Emprunt> findByMaterielIdMaterielOrderByDateRemiseDesc(Integer idMateriel);
 }
