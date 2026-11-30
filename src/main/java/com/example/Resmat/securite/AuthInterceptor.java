@@ -4,8 +4,10 @@ package com.example.Resmat.securite;
 import java.util.Optional;
 
 import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.FlashMap;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.support.RequestContextUtils;
 
 import com.example.Resmat.entities.Utilisateur;
 import com.example.Resmat.services.UtilisateurService;
