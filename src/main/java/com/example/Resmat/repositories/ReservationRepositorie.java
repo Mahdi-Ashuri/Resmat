@@ -24,6 +24,8 @@ public interface ReservationRepositorie extends JpaRepository<Reservation, Integ
     List<Reservation> findByAvisTrue();
 
     List<Reservation> findByAvisFalse();
+/*Dans cette classe, j'ai ajouté une méthode qui permet de rechercher les réservations acceptées et qui ne sont pas encore terminées.
+    Cette méthode récupère les réservations selon le type de matériel et la date de fin.*/
 
     @Query("""
            SELECT r FROM Reservation r

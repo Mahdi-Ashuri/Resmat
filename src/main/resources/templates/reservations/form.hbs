@@ -1,6 +1,12 @@
 {{> include/header }}
 
 <h1 class="h3 mb-4">{{titre}}</h1>
+{{#lienCalendrier}}
+<div class="alert alert-info">
+    <a href="{{.}}">Voir le calendrier de disponibilité</a>
+    pour choisir d'autres dates.
+</div>
+{{/lienCalendrier}}
 
 {{#reservation}}
 <form action="/reservations/enregistrer" method="post" class="col-md-6">

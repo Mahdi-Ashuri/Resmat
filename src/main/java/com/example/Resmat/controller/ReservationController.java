@@ -1,6 +1,8 @@
 package com.example.Resmat.controller;
 
 import java.beans.PropertyEditorSupport;
+import java.time.YearMonth;
+import com.example.Resmat.services.ConflitReservationException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
@@ -137,32 +139,73 @@ public class ReservationController {
     }
 
     @PostMapping("/enregistrer")
-    public String enregistrer(@ModelAttribute Reservation reservation, Model model,
-                              RedirectAttributes redirectAttributes) {
+    public String enregistrer(@ModelAttribute Reservation reservation,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
-        // Un emprunteur ne peut réserver que pour lui-même, et ne modifie que ses réservations
+        // Un emprunteur ne peut réserver que pour lui-même,
+        // et ne modifier que ses propres réservations
         if (estEmprunteur()) {
+
             if (reservation.getIdReservation() != 0) {
+
                 Optional<Reservation> existante =
-                        reservationService.getReservationById(reservation.getIdReservation());
-                if (existante.isEmpty() || !estProprietaire(existante.get())) {
-                    redirectAttributes.addFlashAttribute("erreur", "Cette réservation ne vous appartient pas.");
+                        reservationService.getReservationById(
+                                reservation.getIdReservation());
+
+                if (existante.isEmpty()
+                        || !estProprietaire(existante.get())) {
+
+                    redirectAttributes.addFlashAttribute(
+                            "erreur",
+                            "Cette réservation ne vous appartient pas.");
+
                     return "redirect:/reservations";
                 }
             }
+
             Utilisateur proprietaire = new Utilisateur();
             proprietaire.setIdUtilisateur(moi().id());
             reservation.setEmprunteur(proprietaire);
         }
 
         try {
+
             reservationService.saveReservation(reservation);
-            redirectAttributes.addFlashAttribute("succes", "Réservation enregistrée.");
+
+            redirectAttributes.addFlashAttribute(
+                    "succes",
+                    "Réservation enregistrée.");
+
             return "redirect:/reservations";
-        } catch (IllegalArgumentException | IllegalStateException e) {
+
+        } catch (ConflitReservationException e) {
+
             model.addAttribute("erreur", e.getMessage());
-            return afficherFormulaire(model,
-                    reservation.getIdReservation() == 0 ? "Nouvelle réservation" : "Modifier la réservation",
+
+            model.addAttribute(
+                    "lienCalendrier",
+                    "/calendrier?type="
+                            + reservation.getTypeMateriel().getIdTypeMateriel()
+                            + "&mois="
+                            + YearMonth.from(reservation.getDateDebut()));
+
+            return afficherFormulaire(
+                    model,
+                    reservation.getIdReservation() == 0
+                            ? "Nouvelle réservation"
+                            : "Modifier la réservation",
+                    reservation);
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+
+            model.addAttribute("erreur", e.getMessage());
+
+            return afficherFormulaire(
+                    model,
+                    reservation.getIdReservation() == 0
+                            ? "Nouvelle réservation"
+                            : "Modifier la réservation",
                     reservation);
         }
     }
