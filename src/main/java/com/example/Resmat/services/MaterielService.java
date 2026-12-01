@@ -13,7 +13,11 @@ import com.example.Resmat.entities.TypeMateriel;
 import com.example.Resmat.repositories.EmpruntRepositorie;
 import com.example.Resmat.repositories.MaterielRepositorie;
 import com.example.Resmat.repositories.TypeMaterielRepositorie;
-
+/*J'ai modifié cette classe pour contrôler la suppression d'un exemplaire.
+Avant de supprimer un matériel, le système vérifie si cette suppression risque de poser un problème avec les réservations futures.
+Si les exemplaires restants ne sont pas suffisants, la suppression est refusée.
+Sinon, la suppression est autorisée.
+*/
 @Service
 public class MaterielService {
 
